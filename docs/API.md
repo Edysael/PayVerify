@@ -5,6 +5,7 @@ Las rutas son Supabase Edge Functions; no son APIs bancarias directas.
 | Function | Método | Uso |
 |---|---|---|
 | `organization-create` | POST | Crear organización y propietario |
+| `organization-delete` | POST | Eliminar organización sin movimiento financiero (solo propietario, confirmando el nombre) |
 | `device-enroll` | POST | Solicitar dispositivo `pending` |
 | `device-approve` | POST | Owner/admin aprueba dispositivo |
 | `device-revoke` | POST | Owner/admin revoca dispositivo |

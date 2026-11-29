@@ -6,6 +6,7 @@ Funciones implementadas:
 - `payment-reconcile`
 - `payment-unreconcile`
 - `organization-create`
+- `organization-delete`: elimina una organización creada por error o de prueba. Solo el propietario, confirmando el nombre; se rechaza (409 `organization_has_activity`) si ya tiene pagos, conciliaciones, líneas de extracto u órdenes pagadas.
 - `device-enroll`
 - `device-approve`
 - `device-revoke`
