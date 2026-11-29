@@ -27,6 +27,9 @@ verify_jwt = true
 [functions.organization-create]
 verify_jwt = true
 
+[functions.organization-delete]
+verify_jwt = true
+
 [functions.device-enroll]
 verify_jwt = true
 

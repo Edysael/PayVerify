@@ -4,6 +4,7 @@ import { getOrganizations } from "../../../lib/organization";
 import { ROLE_LABELS } from "../../../lib/dashboard";
 import { formatDate } from "../../../lib/format";
 import SwitchOrganizationButton from "../../../components/SwitchOrganizationButton";
+import DeleteOrganizationButton from "../../../components/DeleteOrganizationButton";
 
 export default async function OrganizationsPage() {
   const supabase = await createSupabaseServerClient();
@@ -30,7 +31,7 @@ export default async function OrganizationsPage() {
             <td style={{ padding: 12 }}>{org!.legal_name ?? "—"}{org!.tax_identifier ? <><br /><small>{org!.tax_identifier}</small></> : null}</td>
             <td style={{ padding: 12 }}><span className="badge purple">{ROLE_LABELS[role] ?? role}</span></td>
             <td style={{ padding: 12 }}>{formatDate(org!.created_at)}</td>
-            <td style={{ padding: 12, textAlign: "right" }}><SwitchOrganizationButton organizationId={org!.id} active={org!.id === activeId} /></td>
+            <td style={{ padding: 12, textAlign: "right" }}><SwitchOrganizationButton organizationId={org!.id} active={org!.id === activeId} />{role === "owner" ? <div style={{ marginTop: 8 }}><DeleteOrganizationButton organizationId={org!.id} name={org!.name} /></div> : null}</td>
           </tr>)}</tbody>
         </table>}
     </section>
