@@ -1,6 +1,6 @@
-import { NextResponse } from "next/server";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { createSupabaseServerClient } from "../../../lib/supabase-server";
+import { redirectTo } from "../../../lib/redirect";
 import { safeNextPath } from "../../../lib/safe-next";
 
 // Enlaces de correo con token_hash (invitación de cliente). Abre la sesión en el servidor
@@ -8,7 +8,7 @@ import { safeNextPath } from "../../../lib/safe-next";
 const ALLOWED: EmailOtpType[] = ["invite", "recovery", "signup", "magiclink", "email"];
 
 export async function GET(request: Request) {
-  const { searchParams, origin } = new URL(request.url);
+  const { searchParams } = new URL(request.url);
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
   const fallbackNext = type === "invite" || type === "recovery" ? "/auth/update-password" : "/";
@@ -17,8 +17,8 @@ export async function GET(request: Request) {
     const supabase = await createSupabaseServerClient();
     if (supabase) {
       const { error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash });
-      if (!error) return NextResponse.redirect(`${origin}${next}`);
+      if (!error) return redirectTo(next);
     }
   }
-  return NextResponse.redirect(`${origin}/sign-in?error=link_expired`);
+  return redirectTo("/sign-in?error=link_expired");
 }
