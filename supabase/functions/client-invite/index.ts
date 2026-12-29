@@ -6,11 +6,14 @@ import { adminClient, cors, out, sha256Hex } from "../_shared/auth.ts";
 // 3) deja al administrador como admin para dar soporte, 4) genera la llave de API para TomaYa.
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// Direcciones propias del panel. Son exactas: bajo legaltech-it.com hay otras aplicaciones.
+const PANEL_HOSTS = ["payverify.legaltech-it.com", "payverify-2.legaltech-it.com"];
+
 function confirmUrl(base: unknown): string | null {
   if (typeof base !== "string") return null;
   try {
     const u = new URL(base);
-    const okHost = u.hostname === "localhost" || u.hostname.endsWith(".vercel.app");
+    const okHost = u.hostname === "localhost" || u.hostname.endsWith(".vercel.app") || PANEL_HOSTS.includes(u.hostname);
     if (!okHost || (u.protocol !== "https:" && u.hostname !== "localhost")) return null;
     return `${u.origin}/auth/confirm`;
   } catch { return null; }

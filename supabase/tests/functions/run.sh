@@ -34,3 +34,10 @@ cp auth-stub-reader.ts "$tmp/rs/functions/_shared/auth.ts"
 cp ../../functions/reader-status/index.ts "$tmp/rs/functions/reader-status/index.ts"
 cp reader-status.test.mjs "$tmp/rs/"
 node --experimental-strip-types "$tmp/rs/reader-status.test.mjs"
+
+# 5) client-invite (usa _shared/auth.ts y supabase-js: ambos salen del stub propio)
+mkdir -p "$tmp/ci/functions/_shared" "$tmp/ci/functions/client-invite"
+cp auth-stub-invite.ts "$tmp/ci/functions/_shared/auth.ts"
+sed -E 's#https://esm.sh/@supabase/supabase-js@[0-9.]+#../_shared/auth.ts#' ../../functions/client-invite/index.ts > "$tmp/ci/functions/client-invite/index.ts"
+cp client-invite.test.mjs "$tmp/ci/"
+node --experimental-strip-types "$tmp/ci/client-invite.test.mjs"
